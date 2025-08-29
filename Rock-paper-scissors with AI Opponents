@@ -1,0 +1,126 @@
+# =====================================================
+# Task 1: Rock-Paper-Scissors with AI Opponent
+# =====================================================
+# This program has three versions of the Rock-Paper-Scissors game:
+# 1. Basic Random AI      -> Computer chooses randomly.
+# 2. Looped Random AI     -> Multiple rounds until the player quits.
+# 3. Learning AI          -> Computer "learns" from user moves and tries to counter them.
+#
+# Each version shows how the AI opponent can be made smarter step by step.
+# =====================================================
+
+# ------------------------------
+# 1. Basic Random AI
+# ------------------------------
+import random
+
+# Possible choices for the game
+choices = ["rock", "paper", "scissors"]
+
+# User choice
+user = input("Enter rock, paper, or scissors: ").lower()
+
+# Computer makes a random choice
+computer = random.choice(choices)
+
+print("Computer chose:", computer)
+
+# Decide winner
+if user == computer:
+    print("It's a tie!")
+elif (user == "rock" and computer == "scissors") or \
+     (user == "scissors" and computer == "paper") or \
+     (user == "paper" and computer == "rock"):
+    print("You win!")
+else:
+    print("You lose!")
+
+
+# ------------------------------
+# 2. Looped Random AI
+# ------------------------------
+
+import random
+
+choices = ["rock", "paper", "scissors"]
+
+while True:
+    # User's move
+    user = input("Enter rock, paper, or scissors (or 'quit' to stop): ").lower()
+
+    # Check if user wants to quit
+    if user == "quit":
+        print("Game over. Thanks for playing!")
+        break
+
+    # Validate input
+    if user not in choices:
+        print("Invalid choice. Try again.")
+        continue
+
+    # Computer makes a random choice
+    computer = random.choice(choices)
+    print("Computer chose:", computer)
+
+    # Decide winner
+    if user == computer:
+        print("It's a tie!")
+    elif (user == "rock" and computer == "scissors") or \
+         (user == "scissors" and computer == "paper") or \
+         (user == "paper" and computer == "rock"):
+        print("You win!")
+    else:
+        print("You lose!")
+
+
+# ------------------------------
+# 3. Learning AI
+# ------------------------------
+
+import random
+
+choices = ["rock", "paper", "scissors"]
+
+# Keep track of user's move history
+history = {"rock": 0, "paper": 0, "scissors": 0}
+
+while True:
+    # User input
+    user = input("Enter rock, paper, or scissors (or 'quit' to stop): ").lower()
+
+    if user == "quit":
+        print("Game over. Thanks for playing!")
+        break
+
+    if user not in choices:
+        print("Invalid choice. Try again.")
+        continue
+
+    # Update history
+    history[user] += 1
+
+    # Find the most common move by the user
+    most_common = max(history, key=history.get)
+
+    # AI chooses a move that beats the user's most common move
+    if most_common == "rock":
+        computer = "paper"        # paper beats rock
+    elif most_common == "paper":
+        computer = "scissors"     # scissors beats paper
+    else:
+        computer = "rock"         # rock beats scissors
+
+    print("Computer chose:", computer)
+
+    # Decide winner
+    if user == computer:
+        print("It's a tie!")
+    elif (user == "rock" and computer == "scissors") or \
+         (user == "scissors" and computer == "paper") or \
+         (user == "paper" and computer == "rock"):
+        print("You win!")
+    else:
+        print("You lose!")
+
+    # Show move history for debugging
+    print("Your move history:", history)
